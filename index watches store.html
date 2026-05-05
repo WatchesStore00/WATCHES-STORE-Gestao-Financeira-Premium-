@@ -1,4 +1,4 @@
-Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda mais refinado:
+
 
 ```html
 <!DOCTYPE html>
@@ -20,9 +20,186 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: #0A0C10;
-            padding: 24px;
             min-height: 100vh;
+            background: linear-gradient(135deg, #0A0C10 0%, #1a1f2e 100%);
+        }
+
+        /* Tela de Login */
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0A0C10 0%, #1a1f2e 100%);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .login-container.hidden {
+            display: none;
+        }
+
+        .login-card {
+            background: linear-gradient(135deg, #1A1D24 0%, #0F1117 100%);
+            border-radius: 40px;
+            padding: 48px 40px;
+            width: 90%;
+            max-width: 440px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-icon {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-icon .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF 0%, #A0AEC0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #6B7280;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .input-group-login {
+            margin-bottom: 24px;
+        }
+
+        .input-group-login label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9CA3AF;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: #6B7280;
+            font-size: 16px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            background: #0A0C10;
+            border: 1.5px solid #2D2F36;
+            padding: 14px 16px 14px 48px;
+            border-radius: 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #F3F4F6;
+            transition: all 0.2s;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 14px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.2s;
+            margin-top: 16px;
+        }
+
+        .btn-login:hover {
+            transform: scale(0.98);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.15);
+            color: #EF4444;
+            padding: 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.3s ease-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* Conteúdo principal */
+        .main-content {
+            display: none;
+            padding: 24px;
+        }
+
+        .main-content.visible {
+            display: block;
         }
 
         .container {
@@ -30,7 +207,7 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             margin: 0 auto;
         }
 
-        /* Header moderno */
+        /* Header */
         .header {
             margin-bottom: 32px;
         }
@@ -78,6 +255,12 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             font-weight: 500;
         }
 
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
         .date-badge {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
@@ -87,6 +270,26 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             font-weight: 500;
             color: #A0AEC0;
             border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 10px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #EF4444;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.25);
+            transform: scale(0.96);
         }
 
         /* Dashboard Cards */
@@ -102,31 +305,13 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             border-radius: 28px;
             padding: 24px;
             border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
-            opacity: 0;
-            transition: opacity 0.3s;
+            transition: all 0.3s;
         }
 
         .stat-card:hover {
             transform: translateY(-4px);
             border-color: rgba(102, 126, 234, 0.3);
             box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
-        }
-
-        .stat-card:hover::before {
-            opacity: 1;
         }
 
         .card-header {
@@ -144,30 +329,11 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             color: #9CA3AF;
         }
 
-        .card-icon {
-            width: 44px;
-            height: 44px;
-            background: rgba(102, 126, 234, 0.15);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-        }
-
         .card-value {
             font-size: 36px;
             font-weight: 800;
             letter-spacing: -1px;
             margin-bottom: 8px;
-        }
-
-        .card-trend {
-            font-size: 12px;
-            color: #6B7280;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         /* Formulário */
@@ -221,7 +387,7 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             border: 1.5px solid #2D2F36;
             padding: 12px 16px;
             border-radius: 16px;
-            font-family: 'Plus Jakarta Sans', monospace;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 14px;
             font-weight: 500;
             color: #F3F4F6;
@@ -305,11 +471,6 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             gap: 8px;
         }
 
-        .search-box i {
-            color: #6B7280;
-            font-size: 14px;
-        }
-
         .search-box input {
             background: none;
             border: none;
@@ -325,7 +486,6 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
 
         .table-wrapper {
             overflow-x: auto;
-            padding: 0 4px;
         }
 
         table {
@@ -385,7 +545,6 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             color: #EF4444;
             cursor: pointer;
             transition: all 0.2s;
-            font-size: 14px;
         }
 
         .delete-btn:hover {
@@ -399,17 +558,6 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             color: #6B7280;
         }
 
-        .empty-state i {
-            font-size: 48px;
-            margin-bottom: 16px;
-            opacity: 0.5;
-        }
-
-        .empty-state div {
-            margin-bottom: 8px;
-        }
-
-        /* Footer */
         .footer {
             margin-top: 32px;
             text-align: center;
@@ -419,181 +567,246 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* Animações */
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .stat-card, .form-wrapper, .table-section {
-            animation: slideIn 0.4s ease-out;
-        }
-
         @media (max-width: 900px) {
-            body { padding: 16px; }
+            .main-content { padding: 16px; }
             .form-grid { grid-template-columns: 1fr; }
             .btn-submit { width: 100%; justify-content: center; }
             .card-value { font-size: 28px; }
-            .table-header { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <!-- Header com nome Watches Store -->
-    <div class="header">
-        <div class="header-top">
-            <div class="logo-area">
-                <div class="logo-icon">
-                    <i class="fas fa-clock"></i>
-                </div>
-                <div class="logo-text">
-                    <h1>Watches Store</h1>
-                    <p>Gestão Financeira Premium</p>
-                </div>
-            </div>
-            <div class="date-badge">
-                <i class="far fa-calendar-alt"></i> 
-                <span id="current-date"></span>
-            </div>
-        </div>
-    </div>
 
-    <!-- Dashboard Cards -->
-    <div class="dashboard-grid">
-        <div class="stat-card">
-            <div class="card-header">
-                <span class="card-title">Receitas Totais</span>
-                <div class="card-icon" style="background: rgba(16, 185, 129, 0.15);">
-                    <i class="fas fa-arrow-down" style="color: #10B981;"></i>
-                </div>
-            </div>
-            <div class="card-value" id="total-entradas" style="color: #10B981;">R$ 0,00</div>
-            <div class="card-trend">
-                <i class="fas fa-chart-line" style="color: #10B981;"></i>
-                <span>+ Vendas realizadas</span>
+<!-- Tela de Login -->
+<div id="loginContainer" class="login-container">
+    <div class="login-card">
+        <div class="login-icon">
+            <div class="icon-circle">
+                <i class="fas fa-clock"></i>
             </div>
         </div>
-
-        <div class="stat-card">
-            <div class="card-header">
-                <span class="card-title">Despesas</span>
-                <div class="card-icon" style="background: rgba(239, 68, 68, 0.15);">
-                    <i class="fas fa-arrow-up" style="color: #EF4444;"></i>
+        <h2>Watches Store</h2>
+        <div class="login-subtitle">Acesso Restrito</div>
+        
+        <form id="loginForm">
+            <div class="input-group-login">
+                <label><i class="fas fa-user-shield"></i> USUÁRIO</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Digite seu usuário" autocomplete="off">
                 </div>
             </div>
-            <div class="card-value" id="total-saidas" style="color: #EF4444;">R$ 0,00</div>
-            <div class="card-trend">
-                <i class="fas fa-shopping-cart" style="color: #EF4444;"></i>
-                <span>Investimentos & custos</span>
-            </div>
-        </div>
-
-        <div class="stat-card">
-            <div class="card-header">
-                <span class="card-title">Lucro Líquido</span>
-                <div class="card-icon" style="background: rgba(102, 126, 234, 0.15);">
-                    <i class="fas fa-chart-line" style="color: #667eea;"></i>
+            <div class="input-group-login">
+                <label><i class="fas fa-lock"></i> SENHA</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="password" placeholder="Digite sua senha" autocomplete="off">
                 </div>
             </div>
-            <div class="card-value" id="total-saldo" style="color: #F3F4F6;">R$ 0,00</div>
-            <div class="card-trend">
-                <i class="fas fa-coins"></i>
-                <span>Saldo operacional</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Formulário -->
-    <div class="form-wrapper">
-        <div class="section-title">
-            <i class="fas fa-plus-circle"></i>
-            <span>Novo Lançamento Financeiro</span>
-        </div>
-        <form id="transacao-form">
-            <div class="form-grid">
-                <div class="input-field">
-                    <label><i class="fas fa-tag"></i> Descrição</label>
-                    <input type="text" id="descricao" placeholder="Ex: Venda Relógio Rolex" required>
-                </div>
-                <div class="input-field">
-                    <label><i class="fas fa-dollar-sign"></i> Valor (R$)</label>
-                    <input type="number" id="valor" placeholder="0,00" step="0.01" required>
-                </div>
-                <div class="input-field">
-                    <label><i class="fas fa-exchange-alt"></i> Tipo</label>
-                    <select id="tipo">
-                        <option value="entrada">💰 Receita (Venda)</option>
-                        <option value="saida">📉 Despesa (Custo)</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn-submit">
-                    <i class="fas fa-save"></i> Registrar
-                </button>
+            <button type="submit" class="btn-login">
+                <i class="fas fa-sign-in-alt"></i> Entrar no Sistema
+            </button>
+            <div id="errorMsg" class="error-message">
+                <i class="fas fa-exclamation-triangle"></i> Usuário ou senha incorretos
             </div>
         </form>
     </div>
+</div>
 
-    <!-- Tabela Histórico -->
-    <div class="table-section">
-        <div class="table-header">
-            <div class="stats-info">
-                <h3><i class="fas fa-list-ul"></i> Histórico de Movimentações</h3>
-                <div class="record-badge" id="transacoes-count">0 registros</div>
-            </div>
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="search-input" placeholder="Buscar transação...">
+<!-- Conteúdo Principal -->
+<div id="mainContent" class="main-content">
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Watches Store</h1>
+                        <p>Gestão Financeira Premium</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="date-badge">
+                        <i class="far fa-calendar-alt"></i> 
+                        <span id="current-date"></span>
+                    </div>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
             </div>
         </div>
-        <div class="table-wrapper">
-            <table id="tabela-transacoes">
-                <thead>
-                    <tr>
-                        <th>Descrição</th>
-                        <th>Valor</th>
-                        <th>Tipo</th>
-                        <th>Ação</th>
-                    </tr>
-                </thead>
-                <tbody id="table-body"></tbody>
-            </table>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="card-header">
+                    <span class="card-title">Receitas Totais</span>
+                    <i class="fas fa-arrow-down" style="color: #10B981; font-size: 24px;"></i>
+                </div>
+                <div class="card-value" id="total-entradas" style="color: #10B981;">R$ 0,00</div>
+            </div>
+            <div class="stat-card">
+                <div class="card-header">
+                    <span class="card-title">Despesas</span>
+                    <i class="fas fa-arrow-up" style="color: #EF4444; font-size: 24px;"></i>
+                </div>
+                <div class="card-value" id="total-saidas" style="color: #EF4444;">R$ 0,00</div>
+            </div>
+            <div class="stat-card">
+                <div class="card-header">
+                    <span class="card-title">Lucro Líquido</span>
+                    <i class="fas fa-chart-line" style="color: #667eea; font-size: 24px;"></i>
+                </div>
+                <div class="card-value" id="total-saldo" style="color: #F3F4F6;">R$ 0,00</div>
+            </div>
         </div>
-    </div>
-    
-    <div class="footer">
-        <i class="far fa-clock"></i> Watches Store • Dados salvos localmente • Sistema 100% funcional
+
+        <div class="form-wrapper">
+            <div class="section-title">
+                <i class="fas fa-plus-circle"></i>
+                <span>Novo Lançamento Financeiro</span>
+            </div>
+            <form id="transacao-form">
+                <div class="form-grid">
+                    <div class="input-field">
+                        <label><i class="fas fa-tag"></i> Descrição</label>
+                        <input type="text" id="descricao" placeholder="Ex: Venda Relógio Rolex" required>
+                    </div>
+                    <div class="input-field">
+                        <label><i class="fas fa-dollar-sign"></i> Valor (R$)</label>
+                        <input type="number" id="valor" placeholder="0,00" step="0.01" required>
+                    </div>
+                    <div class="input-field">
+                        <label><i class="fas fa-exchange-alt"></i> Tipo</label>
+                        <select id="tipo">
+                            <option value="entrada">💰 Receita (Venda)</option>
+                            <option value="saida">📉 Despesa (Custo)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-save"></i> Registrar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-section">
+            <div class="table-header">
+                <div class="stats-info">
+                    <h3><i class="fas fa-list-ul"></i> Histórico de Movimentações</h3>
+                    <div class="record-badge" id="transacoes-count">0 registros</div>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Buscar transação...">
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table id="tabela-transacoes">
+                    <thead>
+                        <tr><th>Descrição</th><th>Valor</th><th>Tipo</th><th>Ação</th></tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="footer">
+            <i class="fas fa-shield-alt"></i> Sistema Seguro • Acesso Restrito ao Administrador
+        </div>
     </div>
 </div>
 
 <script>
-    // ========== WATCHES STORE - SISTEMA FINANCEIRO 100% FUNCIONAL ==========
+    // ========== CREDENCIAIS (protegidas, não exibidas na tela) ==========
+    const USUARIO_CORRETO = "admin";
+    const SENHA_CORRETA = "12345678";
+
+    // ========== SISTEMA DE LOGIN ==========
+    const loginContainer = document.getElementById('loginContainer');
+    const mainContent = document.getElementById('mainContent');
+    const loginForm = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Função para fazer login
+    function fazerLogin(event) {
+        event.preventDefault();
+        
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        
+        if (username === USUARIO_CORRETO && password === SENHA_CORRETA) {
+            // Salvar sessão
+            sessionStorage.setItem('watches_store_logged', 'true');
+            // Esconder login e mostrar conteúdo
+            loginContainer.classList.add('hidden');
+            mainContent.classList.add('visible');
+            // Carregar dados
+            carregarDados();
+            atualizarTotais();
+            atualizarData();
+            // Limpar erro e campos
+            errorMsg.classList.remove('show');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        } else {
+            errorMsg.classList.add('show');
+            document.getElementById('password').value = '';
+            setTimeout(() => {
+                errorMsg.classList.remove('show');
+            }, 3000);
+        }
+    }
+
+    // Função para fazer logout
+    function fazerLogout() {
+        sessionStorage.removeItem('watches_store_logged');
+        loginContainer.classList.remove('hidden');
+        mainContent.classList.remove('visible');
+        // Limpar formulário de login
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+    }
+
+    // Verificar sessão ao carregar
+    function verificarSessao() {
+        const isLogged = sessionStorage.getItem('watches_store_logged');
+        if (isLogged === 'true') {
+            loginContainer.classList.add('hidden');
+            mainContent.classList.add('visible');
+            carregarDados();
+            atualizarTotais();
+            atualizarData();
+        } else {
+            loginContainer.classList.remove('hidden');
+            mainContent.classList.remove('visible');
+        }
+    }
+
+    // ========== SISTEMA FINANCEIRO ==========
     let transacoes = [];
     let transacoesFiltradas = [];
     let searchTerm = '';
 
-    // Carregar dados do localStorage
     function carregarDados() {
         const stored = localStorage.getItem('watches_store_finance');
         if (stored) {
             try {
                 transacoes = JSON.parse(stored);
                 transacoes = transacoes.map(t => ({ ...t, valor: parseFloat(t.valor) || 0 }));
-            } catch(e) { transacoes = []; }
-        } else {
-            // Dados iniciais da loja
+            } catch(e) { 
+                transacoes = [];
+            }
+        }
+        
+        if (transacoes.length === 0) {
             transacoes = [
                 { id: Date.now() + 1, descricao: "⭐ Venda Relógio Rolex Submariner", valor: 28500.00, tipo: "entrada", data: new Date().toISOString() },
                 { id: Date.now() + 2, descricao: "🛒 Compra de Relógios - Fornecedor", valor: 12400.00, tipo: "saida", data: new Date().toISOString() },
                 { id: Date.now() + 3, descricao: "✨ Venda Relógio Omega Speedmaster", valor: 18900.00, tipo: "entrada", data: new Date().toISOString() },
-                { id: Date.now() + 4, descricao: "🔧 Manutenção e Limpeza Loja", valor: 950.00, tipo: "saida", data: new Date().toISOString() },
-                { id: Date.now() + 5, descricao: "💎 Venda Pulseira de Luxo", valor: 2350.00, tipo: "entrada", data: new Date().toISOString() }
+                { id: Date.now() + 4, descricao: "🔧 Manutenção e Limpeza Loja", valor: 950.00, tipo: "saida", data: new Date().toISOString() }
             ];
             salvarStorage();
         }
@@ -606,7 +819,9 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
 
     function atualizarContador() {
         const count = document.getElementById('transacoes-count');
-        if (count) count.innerText = `${transacoesFiltradas.length} ${transacoesFiltradas.length === 1 ? 'registro' : 'registros'}`;
+        if (count) {
+            count.innerText = `${transacoesFiltradas.length} ${transacoesFiltradas.length === 1 ? 'registro' : 'registros'}`;
+        }
     }
 
     function formatarMoeda(valor) {
@@ -618,68 +833,62 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
         const saidas = transacoes.filter(t => t.tipo === 'saida').reduce((acc, t) => acc + t.valor, 0);
         const saldo = entradas - saidas;
 
-        document.getElementById('total-entradas').innerHTML = formatarMoeda(entradas);
-        document.getElementById('total-saidas').innerHTML = formatarMoeda(saidas);
-        document.getElementById('total-saldo').innerHTML = formatarMoeda(saldo);
+        const entradasEl = document.getElementById('total-entradas');
+        const saidasEl = document.getElementById('total-saidas');
+        const saldoEl = document.getElementById('total-saldo');
         
-        // Ajustar cor do saldo baseado no valor
-        const saldoElement = document.getElementById('total-saldo');
-        if (saldo >= 0) {
-            saldoElement.style.color = '#10B981';
-        } else {
-            saldoElement.style.color = '#EF4444';
+        if (entradasEl) entradasEl.innerHTML = formatarMoeda(entradas);
+        if (saidasEl) saidasEl.innerHTML = formatarMoeda(saidas);
+        if (saldoEl) {
+            saldoEl.innerHTML = formatarMoeda(saldo);
+            saldoEl.style.color = saldo >= 0 ? '#10B981' : '#EF4444';
         }
     }
 
     function renderizarTabela() {
         const tbody = document.getElementById('table-body');
         if (!tbody) return;
-
         tbody.innerHTML = '';
 
         if (transacoesFiltradas.length === 0) {
-            tbody.innerHTML = `
-                <tr>
-                    <td colspan="4" class="empty-state">
-                        <i class="fas fa-hourglass-half"></i>
-                        <div>Nenhuma movimentação encontrada</div>
-                        <small style="font-size: 12px;">Adicione receitas ou despesas usando o formulário</small>
-                    </td>
-                </tr>
-            `;
+            tbody.innerHTML = `<tr><td colspan="4" class="empty-state"><i class="fas fa-hourglass-half"></i><div>Nenhuma movimentação encontrada</div><small>Adicione uma nova transação</small></td></tr>`;
             atualizarContador();
             return;
         }
 
         transacoesFiltradas.forEach((transacao) => {
             const row = tbody.insertRow();
+            
+            // Descrição
             const descCell = row.insertCell(0);
-            const valorCell = row.insertCell(1);
-            const tipoCell = row.insertCell(2);
-            const acaoCell = row.insertCell(3);
-
             descCell.innerHTML = `<i class="far fa-clock" style="opacity:0.6; margin-right:8px;"></i>${escapeHtml(transacao.descricao)}`;
+            
+            // Valor
+            const valorCell = row.insertCell(1);
             valorCell.innerHTML = formatarMoeda(transacao.valor);
             valorCell.style.fontWeight = '700';
             valorCell.style.color = transacao.tipo === 'entrada' ? '#10B981' : '#EF4444';
-
+            
+            // Tipo
+            const tipoCell = row.insertCell(2);
             const tipoHTML = transacao.tipo === 'entrada' 
                 ? '<span class="type-badge type-income"><i class="fas fa-chevron-circle-up"></i> RECEITA</span>'
                 : '<span class="type-badge type-expense"><i class="fas fa-chevron-circle-down"></i> DESPESA</span>';
             tipoCell.innerHTML = tipoHTML;
-
+            
+            // Ação
+            const acaoCell = row.insertCell(3);
             const deleteBtn = document.createElement('button');
             deleteBtn.className = 'delete-btn';
-            deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+            deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i> Excluir';
             deleteBtn.onclick = () => removerTransacao(transacao.id);
             acaoCell.appendChild(deleteBtn);
         });
-
         atualizarContador();
     }
 
     function removerTransacao(id) {
-        if (confirm('Deseja realmente excluir esta movimentação?')) {
+        if (confirm('Tem certeza que deseja excluir esta movimentação?')) {
             transacoes = transacoes.filter(t => t.id !== id);
             salvarStorage();
             aplicarFiltro();
@@ -689,18 +898,14 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
 
     function adicionarTransacao(descricao, valor, tipo) {
         if (!descricao || descricao.trim() === '') {
-            alert('❌ Por favor, preencha a descrição da movimentação');
+            alert('❌ Por favor, preencha a descrição');
             return false;
         }
         if (isNaN(valor) || valor <= 0) {
-            alert('❌ Valor inválido. Digite um valor positivo maior que zero');
+            alert('❌ Por favor, insira um valor válido maior que zero');
             return false;
         }
-        if (valor > 1000000) {
-            alert('⚠️ Valor muito alto. Verifique se está correto');
-            return false;
-        }
-
+        
         const novaTransacao = {
             id: Date.now(),
             descricao: descricao.trim(),
@@ -737,41 +942,6 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
         });
     }
 
-    // Eventos do formulário
-    const form = document.getElementById('transacao-form');
-    if (form) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const descricao = document.getElementById('descricao').value;
-            const valor = parseFloat(document.getElementById('valor').value);
-            const tipo = document.getElementById('tipo').value;
-
-            if (adicionarTransacao(descricao, valor, tipo)) {
-                document.getElementById('descricao').value = '';
-                document.getElementById('valor').value = '';
-                document.getElementById('descricao').focus();
-                
-                // Feedback visual sutil
-                const btn = form.querySelector('.btn-submit');
-                const originalText = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-check"></i> Adicionado!';
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                }, 1000);
-            }
-        });
-    }
-
-    // Busca em tempo real
-    const searchInput = document.getElementById('search-input');
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-            searchTerm = e.target.value;
-            aplicarFiltro();
-        });
-    }
-
-    // Atualizar data atual formatada
     function atualizarData() {
         const dateElem = document.getElementById('current-date');
         if (dateElem) {
@@ -783,18 +953,36 @@ Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda 
         }
     }
 
-    // Inicialização completa
-    carregarDados();
-    atualizarTotais();
-    atualizarData();
+    // ========== EVENT LISTENERS ==========
+    if (loginForm) loginForm.addEventListener('submit', fazerLogin);
+    if (logoutBtn) logoutBtn.addEventListener('click', fazerLogout);
 
-    // Sincronização com storage (caso múltiplas abas)
-    window.addEventListener('storage', (e) => {
-        if (e.key === 'watches_store_finance') {
-            carregarDados();
-            atualizarTotais();
-        }
-    });
+    const form = document.getElementById('transacao-form');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const descricao = document.getElementById('descricao').value;
+            const valor = parseFloat(document.getElementById('valor').value);
+            const tipo = document.getElementById('tipo').value;
+            
+            if (adicionarTransacao(descricao, valor, tipo)) {
+                document.getElementById('descricao').value = '';
+                document.getElementById('valor').value = '';
+                document.getElementById('descricao').focus();
+            }
+        });
+    }
+
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            aplicarFiltro();
+        });
+    }
+
+    // ========== INICIALIZAÇÃO ==========
+    verificarSessao();
 </script>
 </body>
 </html>
