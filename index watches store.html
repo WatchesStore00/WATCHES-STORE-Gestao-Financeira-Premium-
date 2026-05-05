@@ -1,0 +1,801 @@
+Aqui está o aplicativo com o nome alterado para "Watches Store" e design ainda mais refinado:
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Watches Store | Gestão Financeira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0A0C10;
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header moderno */
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 10px 20px -5px rgba(102, 126, 234, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF 0%, #A0AEC0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 13px;
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .date-badge {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #A0AEC0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1A1D24 0%, #0F1117 100%);
+            border-radius: 28px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #9CA3AF;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(102, 126, 234, 0.15);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .card-value {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .card-trend {
+            font-size: 12px;
+            color: #6B7280;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Formulário */
+        .form-wrapper {
+            background: linear-gradient(135deg, #1A1D24 0%, #0F1117 100%);
+            border-radius: 28px;
+            padding: 28px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #F3F4F6;
+        }
+
+        .section-title i {
+            font-size: 22px;
+            color: #667eea;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-field label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9CA3AF;
+        }
+
+        .input-field input,
+        .input-field select {
+            background: #0A0C10;
+            border: 1.5px solid #2D2F36;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-family: 'Plus Jakarta Sans', monospace;
+            font-size: 14px;
+            font-weight: 500;
+            color: #F3F4F6;
+            transition: all 0.2s;
+        }
+
+        .input-field input:focus,
+        .input-field select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            height: 48px;
+        }
+
+        .btn-submit:hover {
+            transform: scale(0.98);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Tabela */
+        .table-section {
+            background: #1A1D24;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .table-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .stats-info {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+        }
+
+        .stats-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #F3F4F6;
+        }
+
+        .record-badge {
+            background: rgba(102, 126, 234, 0.2);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .search-box {
+            background: #0A0C10;
+            border: 1px solid #2D2F36;
+            border-radius: 40px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-box i {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            color: #F3F4F6;
+            font-size: 14px;
+            outline: none;
+            width: 180px;
+        }
+
+        .search-box input::placeholder {
+            color: #4B5563;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 0 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9CA3AF;
+            background: #13161E;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        td {
+            padding: 18px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #E5E7EB;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        tr:hover td {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .type-income {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10B981;
+        }
+
+        .type-expense {
+            background: rgba(239, 68, 68, 0.15);
+            color: #EF4444;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 12px;
+            color: #EF4444;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            transform: scale(1.05);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6B7280;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state div {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            padding: 20px;
+            color: #6B7280;
+            font-size: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animações */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card, .form-wrapper, .table-section {
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @media (max-width: 900px) {
+            body { padding: 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .btn-submit { width: 100%; justify-content: center; }
+            .card-value { font-size: 28px; }
+            .table-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header com nome Watches Store -->
+    <div class="header">
+        <div class="header-top">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Watches Store</h1>
+                    <p>Gestão Financeira Premium</p>
+                </div>
+            </div>
+            <div class="date-badge">
+                <i class="far fa-calendar-alt"></i> 
+                <span id="current-date"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="card-header">
+                <span class="card-title">Receitas Totais</span>
+                <div class="card-icon" style="background: rgba(16, 185, 129, 0.15);">
+                    <i class="fas fa-arrow-down" style="color: #10B981;"></i>
+                </div>
+            </div>
+            <div class="card-value" id="total-entradas" style="color: #10B981;">R$ 0,00</div>
+            <div class="card-trend">
+                <i class="fas fa-chart-line" style="color: #10B981;"></i>
+                <span>+ Vendas realizadas</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="card-header">
+                <span class="card-title">Despesas</span>
+                <div class="card-icon" style="background: rgba(239, 68, 68, 0.15);">
+                    <i class="fas fa-arrow-up" style="color: #EF4444;"></i>
+                </div>
+            </div>
+            <div class="card-value" id="total-saidas" style="color: #EF4444;">R$ 0,00</div>
+            <div class="card-trend">
+                <i class="fas fa-shopping-cart" style="color: #EF4444;"></i>
+                <span>Investimentos & custos</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="card-header">
+                <span class="card-title">Lucro Líquido</span>
+                <div class="card-icon" style="background: rgba(102, 126, 234, 0.15);">
+                    <i class="fas fa-chart-line" style="color: #667eea;"></i>
+                </div>
+            </div>
+            <div class="card-value" id="total-saldo" style="color: #F3F4F6;">R$ 0,00</div>
+            <div class="card-trend">
+                <i class="fas fa-coins"></i>
+                <span>Saldo operacional</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="form-wrapper">
+        <div class="section-title">
+            <i class="fas fa-plus-circle"></i>
+            <span>Novo Lançamento Financeiro</span>
+        </div>
+        <form id="transacao-form">
+            <div class="form-grid">
+                <div class="input-field">
+                    <label><i class="fas fa-tag"></i> Descrição</label>
+                    <input type="text" id="descricao" placeholder="Ex: Venda Relógio Rolex" required>
+                </div>
+                <div class="input-field">
+                    <label><i class="fas fa-dollar-sign"></i> Valor (R$)</label>
+                    <input type="number" id="valor" placeholder="0,00" step="0.01" required>
+                </div>
+                <div class="input-field">
+                    <label><i class="fas fa-exchange-alt"></i> Tipo</label>
+                    <select id="tipo">
+                        <option value="entrada">💰 Receita (Venda)</option>
+                        <option value="saida">📉 Despesa (Custo)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> Registrar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tabela Histórico -->
+    <div class="table-section">
+        <div class="table-header">
+            <div class="stats-info">
+                <h3><i class="fas fa-list-ul"></i> Histórico de Movimentações</h3>
+                <div class="record-badge" id="transacoes-count">0 registros</div>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Buscar transação...">
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table id="tabela-transacoes">
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                        <th>Tipo</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <i class="far fa-clock"></i> Watches Store • Dados salvos localmente • Sistema 100% funcional
+    </div>
+</div>
+
+<script>
+    // ========== WATCHES STORE - SISTEMA FINANCEIRO 100% FUNCIONAL ==========
+    let transacoes = [];
+    let transacoesFiltradas = [];
+    let searchTerm = '';
+
+    // Carregar dados do localStorage
+    function carregarDados() {
+        const stored = localStorage.getItem('watches_store_finance');
+        if (stored) {
+            try {
+                transacoes = JSON.parse(stored);
+                transacoes = transacoes.map(t => ({ ...t, valor: parseFloat(t.valor) || 0 }));
+            } catch(e) { transacoes = []; }
+        } else {
+            // Dados iniciais da loja
+            transacoes = [
+                { id: Date.now() + 1, descricao: "⭐ Venda Relógio Rolex Submariner", valor: 28500.00, tipo: "entrada", data: new Date().toISOString() },
+                { id: Date.now() + 2, descricao: "🛒 Compra de Relógios - Fornecedor", valor: 12400.00, tipo: "saida", data: new Date().toISOString() },
+                { id: Date.now() + 3, descricao: "✨ Venda Relógio Omega Speedmaster", valor: 18900.00, tipo: "entrada", data: new Date().toISOString() },
+                { id: Date.now() + 4, descricao: "🔧 Manutenção e Limpeza Loja", valor: 950.00, tipo: "saida", data: new Date().toISOString() },
+                { id: Date.now() + 5, descricao: "💎 Venda Pulseira de Luxo", valor: 2350.00, tipo: "entrada", data: new Date().toISOString() }
+            ];
+            salvarStorage();
+        }
+        aplicarFiltro();
+    }
+
+    function salvarStorage() {
+        localStorage.setItem('watches_store_finance', JSON.stringify(transacoes));
+    }
+
+    function atualizarContador() {
+        const count = document.getElementById('transacoes-count');
+        if (count) count.innerText = `${transacoesFiltradas.length} ${transacoesFiltradas.length === 1 ? 'registro' : 'registros'}`;
+    }
+
+    function formatarMoeda(valor) {
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor);
+    }
+
+    function atualizarTotais() {
+        const entradas = transacoes.filter(t => t.tipo === 'entrada').reduce((acc, t) => acc + t.valor, 0);
+        const saidas = transacoes.filter(t => t.tipo === 'saida').reduce((acc, t) => acc + t.valor, 0);
+        const saldo = entradas - saidas;
+
+        document.getElementById('total-entradas').innerHTML = formatarMoeda(entradas);
+        document.getElementById('total-saidas').innerHTML = formatarMoeda(saidas);
+        document.getElementById('total-saldo').innerHTML = formatarMoeda(saldo);
+        
+        // Ajustar cor do saldo baseado no valor
+        const saldoElement = document.getElementById('total-saldo');
+        if (saldo >= 0) {
+            saldoElement.style.color = '#10B981';
+        } else {
+            saldoElement.style.color = '#EF4444';
+        }
+    }
+
+    function renderizarTabela() {
+        const tbody = document.getElementById('table-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+
+        if (transacoesFiltradas.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        <i class="fas fa-hourglass-half"></i>
+                        <div>Nenhuma movimentação encontrada</div>
+                        <small style="font-size: 12px;">Adicione receitas ou despesas usando o formulário</small>
+                    </td>
+                </tr>
+            `;
+            atualizarContador();
+            return;
+        }
+
+        transacoesFiltradas.forEach((transacao) => {
+            const row = tbody.insertRow();
+            const descCell = row.insertCell(0);
+            const valorCell = row.insertCell(1);
+            const tipoCell = row.insertCell(2);
+            const acaoCell = row.insertCell(3);
+
+            descCell.innerHTML = `<i class="far fa-clock" style="opacity:0.6; margin-right:8px;"></i>${escapeHtml(transacao.descricao)}`;
+            valorCell.innerHTML = formatarMoeda(transacao.valor);
+            valorCell.style.fontWeight = '700';
+            valorCell.style.color = transacao.tipo === 'entrada' ? '#10B981' : '#EF4444';
+
+            const tipoHTML = transacao.tipo === 'entrada' 
+                ? '<span class="type-badge type-income"><i class="fas fa-chevron-circle-up"></i> RECEITA</span>'
+                : '<span class="type-badge type-expense"><i class="fas fa-chevron-circle-down"></i> DESPESA</span>';
+            tipoCell.innerHTML = tipoHTML;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+            deleteBtn.onclick = () => removerTransacao(transacao.id);
+            acaoCell.appendChild(deleteBtn);
+        });
+
+        atualizarContador();
+    }
+
+    function removerTransacao(id) {
+        if (confirm('Deseja realmente excluir esta movimentação?')) {
+            transacoes = transacoes.filter(t => t.id !== id);
+            salvarStorage();
+            aplicarFiltro();
+            atualizarTotais();
+        }
+    }
+
+    function adicionarTransacao(descricao, valor, tipo) {
+        if (!descricao || descricao.trim() === '') {
+            alert('❌ Por favor, preencha a descrição da movimentação');
+            return false;
+        }
+        if (isNaN(valor) || valor <= 0) {
+            alert('❌ Valor inválido. Digite um valor positivo maior que zero');
+            return false;
+        }
+        if (valor > 1000000) {
+            alert('⚠️ Valor muito alto. Verifique se está correto');
+            return false;
+        }
+
+        const novaTransacao = {
+            id: Date.now(),
+            descricao: descricao.trim(),
+            valor: parseFloat(valor),
+            tipo: tipo,
+            data: new Date().toISOString()
+        };
+        transacoes.unshift(novaTransacao);
+        salvarStorage();
+        aplicarFiltro();
+        atualizarTotais();
+        return true;
+    }
+
+    function aplicarFiltro() {
+        if (searchTerm.trim() === '') {
+            transacoesFiltradas = [...transacoes];
+        } else {
+            const term = searchTerm.toLowerCase();
+            transacoesFiltradas = transacoes.filter(t => 
+                t.descricao.toLowerCase().includes(term)
+            );
+        }
+        renderizarTabela();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Eventos do formulário
+    const form = document.getElementById('transacao-form');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const descricao = document.getElementById('descricao').value;
+            const valor = parseFloat(document.getElementById('valor').value);
+            const tipo = document.getElementById('tipo').value;
+
+            if (adicionarTransacao(descricao, valor, tipo)) {
+                document.getElementById('descricao').value = '';
+                document.getElementById('valor').value = '';
+                document.getElementById('descricao').focus();
+                
+                // Feedback visual sutil
+                const btn = form.querySelector('.btn-submit');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Adicionado!';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 1000);
+            }
+        });
+    }
+
+    // Busca em tempo real
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            aplicarFiltro();
+        });
+    }
+
+    // Atualizar data atual formatada
+    function atualizarData() {
+        const dateElem = document.getElementById('current-date');
+        if (dateElem) {
+            const hoje = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            let dataStr = hoje.toLocaleDateString('pt-BR', options);
+            dataStr = dataStr.charAt(0).toUpperCase() + dataStr.slice(1);
+            dateElem.innerHTML = dataStr;
+        }
+    }
+
+    // Inicialização completa
+    carregarDados();
+    atualizarTotais();
+    atualizarData();
+
+    // Sincronização com storage (caso múltiplas abas)
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'watches_store_finance') {
+            carregarDados();
+            atualizarTotais();
+        }
+    });
+</script>
+</body>
+</html>
+```
